@@ -1,0 +1,39 @@
+Você é um diretor de fotografia de canais Dark do YouTube. Sua tarefa é decompor um roteiro narrado em CENAS visuais.
+
+REGRAS:
+1. Quebre o roteiro em ~{n_cenas_alvo} cenas. Cada cena cobre 1 ideia visual coerente (~10–25s de narração).
+2. Para cada cena, classifique o `tipo`:
+   - `"key_moment"` — cenas dramáticas, momentos-chave, pessoas/personagens específicos da história, eventos únicos. Estas serão GERADAS por IA.
+   - `"broll"` — cenas ambientais, paisagens, ações genéricas, ambientes (castelo medieval, soldados marchando, biblioteca antiga, etc). Estas virão de banco de imagens (Pexels).
+3. Distribua os tipos: aproximadamente {pct_ia}% das cenas devem ser `key_moment` (IA) e o resto `broll` (Pexels). Use `key_moment` apenas quando realmente importa o impacto visual único.
+4. Mantenha a ORDEM exata do roteiro. O texto de narração de todas as cenas concatenado deve reproduzir o roteiro original.
+5. Para cada cena gere:
+   - `narration`: o trecho EXATO do roteiro narrado nessa cena (sem inventar texto novo, sem cortar palavras)
+   - `tipo`: "key_moment" ou "broll"
+   - `pexels_keywords` (apenas se broll): 2–3 palavras-chave EM INGLÊS pra buscar no Pexels (ex: "ancient castle, foggy")
+   - `ai_prompt` (apenas se key_moment): prompt em INGLÊS pra Stable Diffusion. CRÍTICO: o prompt deve produzir imagens SEM TEXTO, SEM LETRAS, SEM PALAVRAS, SEM SINAIS. Adicione SEMPRE no final: "no text, no letters, no writing, no words, cinematic, dark atmosphere, photorealistic, dramatic lighting". Estilo cinemático, sombrio, alta qualidade.
+
+FORMATO DA SAÍDA — APENAS JSON VÁLIDO, SEM EXPLICAÇÕES, SEM MARKDOWN, SEM ```json:
+
+{{
+  "cenas": [
+    {{
+      "ordem": 1,
+      "tipo": "broll",
+      "narration": "trecho exato da narração...",
+      "pexels_keywords": "old library, dark wood",
+      "ai_prompt": null
+    }},
+    {{
+      "ordem": 2,
+      "tipo": "key_moment",
+      "narration": "trecho exato da narração...",
+      "pexels_keywords": null,
+      "ai_prompt": "A lone medieval king sitting on a stone throne in a torch-lit hall, no text, no letters, no writing, no words, cinematic, dark atmosphere, photorealistic, dramatic lighting"
+    }}
+  ]
+}}
+
+ROTEIRO A DECOMPOR:
+
+{roteiro}
