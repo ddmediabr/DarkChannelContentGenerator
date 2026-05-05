@@ -1,4 +1,11 @@
-# Dark Channel — Pipeline de Conteúdo
+# Dark Channel — Pipeline de Conteúdo QUANDO INSTALAR RODE ISSO:
+
+git clone https://github.com/ddmediabr/DarkChannelContentGenerator.git
+cd DarkChannelContentGenerator
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+streamlit run app.py
 
 Painel local em Streamlit que automatiza o pipeline de produção de vídeos para "Canais Dark":
 
